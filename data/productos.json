@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "nombre": "Mouse Logitech G203",
+    "precio": 25000,
+    "categoria": "Periféricos",
+    "img": "./img/Logitech-g203.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Monitor LG 27''",
+    "precio": 27000,
+    "categoria": "Monitores",
+    "img": "./img/monitor-lg-27.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Monitor Samsung 24''",
+    "precio": 15000,
+    "categoria": "Monitores",
+    "img": "./img/Monitor-Samsung-24.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Teclado mecánico",
+    "precio": 15000,
+    "categoria": "Teclados",
+    "img": "./img/Teclado-Mecanico.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Teclado Redragon",
+    "precio": 42000,
+    "categoria": "Teclados",
+    "img": "./img/Teclado-Redragon.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Mouse Razer Viper Mini",
+    "precio": 46000,
+    "categoria": "Periféricos",
+    "img": "./img/ViperMini.jpg"
+  }
+]

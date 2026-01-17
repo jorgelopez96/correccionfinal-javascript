@@ -1,0 +1,397 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #faf7ff;
+  overflow-x: hidden; /* ✅ evita scroll horizontal raro */
+}
+
+/* Encabezado */
+.encabezado {
+  background: #b38bfa;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+/* Buscador de lupita responsive */
+
+.buscador-contenedor {
+  position: relative;
+  flex: 1;
+  max-width: 680px;
+  min-width: 240px;
+}
+
+.buscador-contenedor input {
+  width: 100%;
+  padding: 12px 46px 12px 14px;
+  border: none;
+  border-radius: 10px;
+  font-family: "Montserrat", sans-serif;
+  outline: none;
+  font-size: 15px;
+}
+
+.btn-buscar {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.btn-buscar:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.iconos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconos span {
+  cursor: pointer;
+  font-size: 22px;
+  color: white;
+  white-space: nowrap;
+}
+
+/* Categorías */
+.lista-categorias {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  overflow-x: auto;
+  background: #fff;
+  align-items: center;
+}
+
+.lista-categorias button {
+  padding: 8px 15px;
+  border: none;
+  background: #e8d8ff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lista-categorias button.activa {
+  background: #b38bfa;
+  color: white;
+}
+
+.btn-ver-todos {
+  background: #b38bfa;
+  color: white;
+}
+
+/* Carrusel */
+.swiper {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Productos destacados  */
+
+.titulo-seccion {
+  text-align: center;
+  font-size: 2rem;
+  color: #b38bfa;
+  margin: 30px 0 10px;
+  font-weight: 600;
+}
+
+/* Autocompletado */
+#sugerenciasBox {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 2000;
+  max-height: 250px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  max-width: calc(100vw - 20px); /* ✅ evita overflow */
+}
+
+.sugerencia-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sugerencia-item:hover {
+  background: #f3f3f3;
+}
+
+.sugerencia-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+/* Productos */
+.grilla-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.product-card button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #b38bfa;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Fondo carrito */
+.fondo-carrito {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 900;
+}
+
+.fondo-carrito.activo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Panel carrito */
+.panel-carrito {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 380px;
+  max-width: 100%;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+  padding: 25px;
+  transition: right 0.35s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+.panel-carrito.visible {
+  right: 0;
+}
+
+.carrito-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.carrito-encabezado h3 {
+  margin: 0;
+  color: #b38bfa;
+}
+
+.btn-cerrar-carrito {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #b38bfa;
+}
+
+/* Lista carrito */
+#listaCarrito {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  background: #faf7ff;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.controles-cantidad {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-cantidad {
+  border: none;
+  background: #e8d8ff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-del {
+  background: #ff6b6b;
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-del:hover {
+  background: #ff5252;
+}
+
+.carrito-pie {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.btn-finalizar {
+  width: 100%;
+  padding: 12px;
+  background: #b38bfa;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.btn-finalizar:hover {
+  background: #9c70f0;
+}
+
+/* Footer */
+.footer {
+  background: #b38bfa;
+  color: white;
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+
+.footer-contenido {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-contenido ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-contenido a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .encabezado {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .buscador-contenedor {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .swiper {
+    height: 180px;
+  }
+
+  .panel-carrito {
+    width: 100%;
+    right: -100%;
+  }
+  .panel-carrito.visible {
+    right: 0;
+  }
+
+  .footer-contenido {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

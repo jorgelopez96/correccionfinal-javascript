@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OsidisTech</title>
+
+    <!-- Fuentes -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header class="encabezado">
+      <div class="logo">OsidisTech</div>
+
+      <!-- Barra de buscador (Lupita) -->
+
+      <div class="buscador-contenedor">
+        <input type="text" id="buscador" placeholder="Buscar productos..." />
+        <button
+          id="btnBuscar"
+          class="btn-buscar"
+          type="button"
+          aria-label="Buscar"
+        >
+          🔍
+        </button>
+      </div>
+      <!-- El icono de login lo deje de forma simbolica -->
+      <div class="iconos">
+        <span class="icono-usuario">👤</span>
+
+        <!-- Icono del carrito -->
+        <span id="abrirCarrito" class="icono-carrito">
+          🛒 <span id="contadorCarrito">0</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Categorías -->
+    <nav class="lista-categorias" id="listaCategorias">
+      <button id="btnVerTodos" class="btn-ver-todos">Ver todos</button>
+    </nav>
+
+    <!-- carrusel -->
+    <section class="swiper miSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="./img/Ofertas-BlackFriday.png" alt="Ofertas Black Friday" />
+        </div>
+        <div class="swiper-slide">
+          <img src="./img/Intel-Ofertas.jpg" alt="Ofertas Intel" />
+        </div>
+        <div class="swiper-slide">
+          <img src="./img/Notebooks-Ofertas.jpg" alt="Ofertas en Notebooks" />
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </section>
+
+    <h2 class="titulo-seccion">Productos destacados</h2>
+
+    <div class="grilla-productos" id="contenedorProductos"></div>
+
+    <!-- Overlay del carrito -->
+    <div id="fondoCarrito" class="fondo-carrito"></div>
+
+    <!-- Panel del carrito -->
+    <aside id="panelCarrito" class="panel-carrito">
+      <div class="carrito-encabezado">
+        <h3>🛒 Tu carrito</h3>
+        <button id="cerrarCarrito" class="btn-cerrar-carrito">X</button>
+      </div>
+
+      <div id="listaCarrito"></div>
+
+      <div class="carrito-pie">
+        <p>Total: $<span id="totalCarrito">0</span></p>
+        <button id="btnFinalizarCompra" class="btn-finalizar">
+          Finalizar compra
+        </button>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-contenido">
+        <div>
+          <h3>OsidisTech</h3>
+          <p>Tu tecnología al mejor precio</p>
+        </div>
+
+        <div>
+          <h4>Enlaces útiles</h4>
+          <ul>
+            <li>
+              <a
+                href="https://jorgelopez96.github.io/osidistech-proyecto-coder/index.html"
+                >Nuestra empresa</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://jorgelopez96.github.io/osidistech-proyecto-coder/pages/contacto.html"
+                >Soporte</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://jorgelopez96.github.io/osidistech-proyecto-coder/pages/quienes-somos.html"
+                >Nosotros</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto</h4>
+          <p>Email: soporte@osidistech.com</p>
+          <p>Tel: +54 11 1234-5678</p>
+        </div>
+      </div>
+
+      <p class="footer-bottom">
+        © 2025 OsidisTech - Todos los derechos reservados
+      </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
